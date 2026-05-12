@@ -1,0 +1,32 @@
+# Override для режима разработки (hot reload)
+# Запуск: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes:
+      - ./backend:/app
+      - ./backend/artifacts:/app/artifacts
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/project:ro
+    command: uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql://mlops:mlops@db:5432/mlops
+      ARTIFACTS_DIR: /app/artifacts
+      ENABLE_STACK_SHUTDOWN: "1"
+      STACK_SHUTDOWN_COMMAND: "docker compose -f /project/docker-compose.yml --project-directory /project down"
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install && npm run dev"
+    environment:
+      - VITE_PROXY_TARGET=http://backend:8000
+    depends_on:
+      - backend

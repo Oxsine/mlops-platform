@@ -1,0 +1,61 @@
+name: mlops-platform
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: mlops
+      POSTGRES_PASSWORD: mlops
+      POSTGRES_DB: mlops
+    # 5433 на хосте — чтобы не конфликтовать с локальным PostgreSQL на :5432
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mlops"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://mlops:mlops@db:5432/mlops
+      ARTIFACTS_DIR: /app/artifacts
+      # Остановка всего стека из UI (требует docker.sock + каталог проекта, см. volumes)
+      ENABLE_STACK_SHUTDOWN: "1"
+      STACK_SHUTDOWN_COMMAND: "docker compose -f /project/docker-compose.yml --project-directory /project down"
+    volumes:
+      - ./backend/artifacts:/app/artifacts
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/project:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+  jupyter:
+    build:
+      context: .
+      dockerfile: jupyter/Dockerfile
+    ports:
+      - "8888:8888"
+    environment:
+      MLOPS_TRACKING_URI: http://backend:8000
+    volumes:
+      - ./jupyter/notebooks:/workspace/notebooks
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+    name: mlops_pgdata

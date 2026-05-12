@@ -1,0 +1,25 @@
+{
+  "description": "Справочник того, что создаёт app.seed.seed_demo_data() при пустой БД",
+  "projects": [
+    {
+      "name": "Image Classification",
+      "experiments": ["resnet18-lr001", "resnet18-lr0001", "resnet34-lr001", "resnet18-augmented"],
+      "models": ["resnet-classifier"],
+      "demo_artifacts_on_first_experiment": [
+        "training.log",
+        "model_config.yaml",
+        "metrics_export.csv",
+        "mini_checkpoint.pt.txt"
+      ]
+    },
+    {
+      "name": "Sentiment Analysis",
+      "experiments": ["bert-base-finetune", "rubert-tiny", "distilbert-experiment"],
+      "models": ["sentiment-bert"]
+    }
+  ],
+  "scripts": {
+    "reset_db_and_resurface_demo": "make clean && make up (осторожно: удаляет volume PostgreSQL)",
+    "extra_project_via_api": "make demo-project"
+  }
+}

@@ -1,0 +1,51 @@
+# Аналогично keenetix: ruff, commitizen, gitleaks; lizard/xenon через venv pre-commit (без Poetry).
+default_install_hook_types: [pre-commit, commit-msg]
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.11.5
+    hooks:
+      - id: ruff
+        args: [--fix]
+        stages: [pre-commit]
+      - id: ruff-format
+        stages: [pre-commit]
+
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v4.13.6
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+        stages: [pre-commit]
+
+  - repo: local
+    hooks:
+      # Пороги смягчены относительно keenetix (B/CCN 15): иначе падает крупный sync Obsidian.
+      - id: lizard
+        name: Lizard (complexity)
+        entry: lizard
+        language: python
+        additional_dependencies: [lizard]
+        types: [python]
+        files: ^(backend|sdk|jupyter)/.*\.py$
+        exclude: (^|/)\.venv/
+        args: [-w, --CCN, "25", -t, "2"]
+        pass_filenames: true
+        stages: [pre-commit]
+
+      - id: xenon
+        name: Xenon (complexity ranks)
+        entry: xenon
+        language: python
+        additional_dependencies: [xenon]
+        types: [python]
+        files: ^(backend|sdk)/.*\.py$
+        exclude: (^|/)\.venv/
+        args: [--max-absolute=D, --max-modules=C, --max-average=B]
+        pass_filenames: true
+        stages: [pre-commit]

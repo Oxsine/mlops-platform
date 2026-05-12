@@ -1,0 +1,87 @@
+{
+  "title": "MLOps Platform — сценарий показа на защите",
+  "duration_minutes_hint": 8,
+  "vkr_methodology_gpos54_2024": {
+    "source_file": "Методические_рекомендации_к_ВКР_2024_АСТ_обновлен.docx",
+    "note": "Печатный текст ВКР оформляется по требованиям методички (поля, шрифт, структура глав). Репозиторий покрывает практическую часть и демонстрацию.",
+    "practical_stages_mapping": [
+      {
+        "stage": 1,
+        "name": "Организационный этап",
+        "project_artifacts": [
+          "README — развёртывание, Makefile, docker-compose.yml"
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "Интерпретация результатов",
+        "project_artifacts": [
+          "Сравнение экспериментов и метрики: UI и POST /api/experiments/compare"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "Формирующий этап",
+        "project_artifacts": [
+          "backend/data/samples/",
+          "jupyter/notebooks/mlops_example.ipynb",
+          "docs/diagrams/"
+        ]
+      },
+      {
+        "stage": 4,
+        "name": "Оценочный этап (самоанализ)",
+        "project_artifacts": [
+          "GET /api/audit/events",
+          "Dashboard — сводка и наблюдаемость"
+        ]
+      }
+    ],
+    "presentation_hint": {
+      "recommended_slides": 20,
+      "font_size_pt_range": "18-72",
+      "colors_max": 3,
+      "mandatory": [
+        "Титульный: учреждение, тема ВКР, ФИО студента и руководителя",
+        "Слайды по практическим результатам",
+        "Заключительный слайд"
+      ]
+    }
+  },
+  "prerequisites": [
+    "Запуск: make up (или docker compose up -d), открыть http://localhost:5173",
+    "Войти: регистрация на /login или демо без записи, если в backend/.env задано DISABLE_AUTH=1",
+    "Для API/SDK: заголовок X-API-Key равен SECRET_KEY из backend/.env"
+  ],
+  "data_files": {
+    "samples_dir": "backend/data/samples/",
+    "files": [
+      {
+        "path": "housing_toy.csv",
+        "role": "Игрушечный датасет для устного объяснения регрессии; можно открыть в Jupyter или показать в слайде."
+      },
+      {
+        "path": "training.log",
+        "role": "Пример артефакта «лог обучения» — отображается в карточке эксперимента после сида."
+      },
+      {
+        "path": "model_config.yaml",
+        "role": "Конфиг эксперимента как артефакт."
+      },
+      {
+        "path": "metrics_export.csv",
+        "role": "Экспорт метрик; связь с графиками в UI."
+      }
+    ]
+  },
+  "ui_walkthrough": [
+    "Dashboard — количество проектов, экспериментов, моделей (после первого запуска уже есть демо-данные).",
+    "Проекты — открыть «Image Classification»: несколько экспериментов, метрики loss/accuracy, сравнение.",
+    "Эксперимент — список артефактов (лог, yaml, csv, заглушка чекпоинта), скачивание файла.",
+    "Проект «Sentiment Analysis» — статусы completed/failed, метрики NLP.",
+    "Модели — версии, стадия production у resnet-classifier.",
+    "Аудит — действия пользователя (после авторизованных изменений).",
+    "Опционально: make demo-project — второй сценарий «регрессия цены дома» через HTTP API."
+  ],
+  "api_demo_one_liner": "curl -H \"X-API-Key: $SECRET\" http://localhost:8000/api/projects"
+}

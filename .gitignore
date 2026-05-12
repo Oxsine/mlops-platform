@@ -1,0 +1,75 @@
+# --- Секреты и локальная конфигурация ---
+.env
+.env.local
+*.pem
+
+# --- Cursor / IDE (личные настройки редактора) ---
+.cursor/
+
+# --- Python (backend, sdk, скрипты) ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+pip-log.txt
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# SQLite при локальных тестах / прогонах
+*.db
+test.db
+
+# --- Node (frontend) ---
+node_modules/
+frontend/dist/
+.npm
+*.tsbuildinfo
+
+# --- Артефакты платформы (загруженные файлы) ---
+backend/artifacts/
+backend/artifacts_seed/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Диплом / Word / Office (локальные черновики, не коммитить) ---
+*.doc
+*.docx
+*.docm
+*.dot
+*.dotx
+*.dotm
+*.rtf
+*.odt
+*.odm
+*.ott
+*.ppt
+*.pptx
+*.pps
+*.ppsx
+# блокировка и автосохранение Word / LibreOffice
+~$*
+.~lock.*
+*.wbk
+~*.tmp
+
+# --- OS / прочее ---
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*~
+
+# --- Опционально: раскомментируйте, если не хотите коммитить user-specific IDE ---
+# .vscode/
+# .idea/
+

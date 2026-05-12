@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Improved Use Case">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- System Boundary -->
+        <mxCell id="sys" value="MLOps Platform" style="rounded=1;dashed=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="200" y="50" width="900" height="650" as="geometry"/>
+        </mxCell>
+
+        <!-- Actors -->
+        <mxCell id="user" value="ML Engineer" style="shape=umlActor;" vertex="1" parent="1">
+          <mxGeometry x="50" y="250" width="40" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="api" value="SDK / API" style="shape=umlActor;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="250" width="40" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Auth -->
+        <mxCell id="login" value="Login" style="ellipse;" vertex="1" parent="1">
+          <mxGeometry x="250" y="100" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="register" value="Register" style="ellipse;" vertex="1" parent="1">
+          <mxGeometry x="250" y="170" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Projects -->
+        <mxCell id="projects" value="View Projects" style="ellipse;" vertex="1" parent="1">
+          <mxGeometry x="250" y="260" width="140" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="project" value="View Project" style="ellipse;" vertex="1" parent="1">
+          <mxGeometry x="420" y="260" width="140" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Experiments -->
+        <mxCell id="exp" value="View Experiment" style="ellipse;" vertex="1" parent="1">
+          <mxGeometry x="600" y="260" width="160" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="compare" value="Compare Experiments" style="ellipse;fillColor=#E8F5E9;" vertex="1" parent="1">
+          <mxGeometry x="600" y="340" width="180" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Models -->
+        <mxCell id="model" value="View Model" style="ellipse;" vertex="1" parent="1">
+          <mxGeometry x="800" y="260" width="140" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- API actions -->
+        <mxCell id="log" value="Log Metrics" style="ellipse;fillColor=#E3F2FD;" vertex="1" parent="1">
+          <mxGeometry x="850" y="120" width="140" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="artifact" value="Upload Artifact" style="ellipse;fillColor=#E3F2FD;" vertex="1" parent="1">
+          <mxGeometry x="850" y="190" width="140" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Connections -->
+        <mxCell edge="1" parent="1" source="user" target="login"/>
+        <mxCell edge="1" parent="1" source="user" target="projects"/>
+        <mxCell edge="1" parent="1" source="user" target="project"/>
+        <mxCell edge="1" parent="1" source="user" target="exp"/>
+        <mxCell edge="1" parent="1" source="user" target="compare"/>
+        <mxCell edge="1" parent="1" source="user" target="model"/>
+
+        <mxCell edge="1" parent="1" source="api" target="log"/>
+        <mxCell edge="1" parent="1" source="api" target="artifact"/>
+
+        <!-- include relations -->
+        <mxCell value="&lt;&lt;include&gt;&gt;" style="dashed=1;endArrow=open;" edge="1" parent="1" source="project" target="projects"/>
+        <mxCell value="&lt;&lt;include&gt;&gt;" style="dashed=1;endArrow=open;" edge="1" parent="1" source="exp" target="project"/>
+        <mxCell value="&lt;&lt;include&gt;&gt;" style="dashed=1;endArrow=open;" edge="1" parent="1" source="compare" target="exp"/>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

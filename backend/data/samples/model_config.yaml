@@ -1,0 +1,9 @@
+# Пример конфигурации обучения (демо)
+model: linear_regression
+training:
+  lr: 0.01
+  epochs: 100
+  batch_size: 32
+metrics:
+  - loss
+  - mae
