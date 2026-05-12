@@ -56,6 +56,7 @@ backend/artifacts_seed/
 *.pptx
 *.pps
 *.ppsx
+*.pdf
 # блокировка и автосохранение Word / LibreOffice
 ~$*
 .~lock.*
@@ -73,3 +74,5 @@ Thumbs.db
 # .vscode/
 # .idea/
 
+*.pdf
+КП_Родионов_Кирилл_актуал.pdf
